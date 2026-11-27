@@ -29,7 +29,7 @@ Troubleshooting for every step is in [docs/TUTORIAL.md › Troubleshooting](docs
 ## Quick start (local)
 
 ```bash
-git clone https://github.com/<your-username>/django-test-iet.git
+git clone https://github.com/EKR4T/django-test-iet.git
 cd django-test-iet
 python -m venv venv
 # Windows:  venv\Scripts\activate      macOS/Linux:  source venv/bin/activate
