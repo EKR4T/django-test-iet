@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MySite{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; margin: 0; background: #f6f8fb; color: #1f2937; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: white; border-bottom: 1px solid #e5e7eb; }
+        nav .brand { font-weight: bold; color: #111827; text-decoration: none; }
+        nav .links { display: flex; gap: 12px; align-items: center; }
+        nav a, .link-button { color: #2563eb; text-decoration: none; background: none; border: none; font: inherit; cursor: pointer; padding: 0; }
+        main { padding: 24px; }
+        .hero { max-width: 900px; margin: 56px auto; padding: 40px; background: white; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .card { max-width: 400px; margin: 56px auto; background: white; padding: 32px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .wide { max-width: 640px; }
+        .actions a { display: inline-block; margin-right: 12px; padding: 12px 16px; text-decoration: none; border-radius: 8px; background: #2563eb; color: white; }
+        .actions a.secondary { background: #e5e7eb; color: #111827; }
+        label { display: block; font-size: 14px; margin-bottom: 4px; }
+        input[type=text], input[type=email], input[type=password] { width: 100%; padding: 10px; margin-bottom: 12px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }
+        .helptext, .helptext ul { font-size: 12px; color: #6b7280; }
+        .errorlist { color: #b91c1c; font-size: 14px; padding-left: 18px; }
+        button.primary { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer; font: inherit; }
+        .task-form { display: flex; gap: 8px; }
+        .task-form input { margin-bottom: 0; }
+        .task-form button { width: auto; white-space: nowrap; }
+        ul.tasks { list-style: none; padding: 0; margin: 20px 0 0; }
+        ul.tasks li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+        ul.tasks li .title { flex: 1; }
+        ul.tasks li.done .title { text-decoration: line-through; color: #9ca3af; }
+        ul.tasks form { margin: 0; }
+        .muted { color: #6b7280; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="brand" href="{% url 'landing' %}">MySite</a>
+        <div class="links">
+            {% if user.is_authenticated %}
+                <a href="{% url 'task_list' %}">My tasks</a>
+                <span class="muted">{{ user.username }}</span>
+                {# Logout must be a POST request in Django 5+ #}
+                <form method="post" action="{% url 'logout' %}" style="margin:0">
+                    {% csrf_token %}
+                    <button type="submit" class="link-button">Log out</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Log in</a>
+                <a href="{% url 'signup' %}">Sign up</a>
+            {% endif %}
+        </div>
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

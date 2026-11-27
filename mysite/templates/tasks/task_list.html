@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}My tasks{% endblock %}
+
+{% block content %}
+<div class="card wide">
+    <h2>My tasks</h2>
+
+    <form method="post" class="task-form">
+        {% csrf_token %}
+        {{ form.title }}
+        <button type="submit" class="primary">Add task</button>
+    </form>
+    {{ form.title.errors }}
+
+    <ul class="tasks">
+        {% for task in tasks %}
+            <li class="{% if task.done %}done{% endif %}">
+                <form method="post" action="{% url 'task_toggle' task.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="link-button" title="Mark as {% if task.done %}not done{% else %}done{% endif %}">
+                        {% if task.done %}&#9745;{% else %}&#9744;{% endif %}
+                    </button>
+                </form>
+                <span class="title">{{ task.title }}</span>
+                <form method="post" action="{% url 'task_delete' task.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="link-button">Delete</button>
+                </form>
+            </li>
+        {% empty %}
+            <li class="muted">No tasks yet. Add your first one above.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

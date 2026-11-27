@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Local database & collected static files
+*.sqlite3
+staticfiles/
+
+# Secrets - never commit these
+.env
+.env.*
+!.env.example
+
+# Vercel CLI
+.vercel/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
